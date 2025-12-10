@@ -1,0 +1,230 @@
+<!DOCTYPE HTML>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8" >
+    <meta name="author" content="Yaroslav Hezei" >
+    <title>Split tréning</title>
+    <link rel="stylesheet" href="styles/screenStyle.css" media="screen">
+    <link rel="stylesheet" href="styles/printStyle.css" media="print">
+
+</head>
+
+<body>
+
+
+
+<nav class="main-nav">
+    <a href="#welcome" class="main-nav__link">Split tréning</a>
+    <a href="#articles" class="main-nav__link">Articles</a>
+    <a href="#opinions" class="main-nav__link">Visitor opinions</a>
+    <a href="#addOpinion" class="main-nav__link">Add your opinion</a>
+</nav>
+
+
+<main id="router-view">
+
+
+</main>
+
+<!--Templates for dynamically inserted html-->
+
+<script id="template-welcome" type="text/template">
+
+        <h1>Split tréning 3 dni</h1>
+        <p>Jednoduchý plán: tri dni v týždni, vyvážené tréningy a základné princípy.</p>
+        <p>
+            Autor:
+            <a href="mailto:yaroslav.hezei@student.tuke.sk"><strong>Yaroslav Hezei</strong></a>
+            — <a href="mailto:yaroslav.hezei@student.tuke.sk">yaroslav.hezei@student.tuke.sk</a>
+        </p>
+
+
+        <h2>Články</h2>
+        <ul>
+            <li><a href="articles/article1.html">Hrudník + biceps</a></li>
+            <li><a href="articles/article2.html">Chrbát + triceps</a></li>
+            <li><a href="articles/article3.html">Nohy + ramená</a></li>
+        </ul>
+
+        <h2>Logo</h2>
+        <div class="brand">
+            <svg width="200" height="60" viewBox="0 0 200 60" aria-label="Split tréning logo">
+                <g fill="currentColor">
+                    <rect x="46" y="27" width="108" height="6" rx="3"></rect>
+                    <rect x="32" y="17" width="10" height="26" rx="5"></rect>
+                    <rect x="44" y="13" width="14" height="34" rx="7"></rect>
+                    <rect x="142" y="13" width="14" height="34" rx="7"></rect>
+                    <rect x="158" y="17" width="10" height="26" rx="5"></rect>
+                </g>
+            </svg>
+
+            <span class="brand-text">Split</span>
+        </div>
+
+</script>
+
+
+
+<script id="template-articles" type="text/template">
+    <section class="articles">
+        <h2>Články z WT servera</h2>
+
+        <ul class="articles__list">
+            {{#articles}}
+            <li class="articles__item">
+                <h3>{{title}}</h3>
+                <p><em>{{author}}</em></p>
+            </li>
+            {{/articles}}
+
+            {{^articles}}
+            <li>Žiadne články na zobrazenie.</li>
+            {{/articles}}
+        </ul>
+
+        <p>Strana {{currPage}} z {{pageCount}}</p>
+
+        <nav class="pager">
+            {{#prevLink}}
+            <a href="{{prevLink}}">Previous</a>
+            {{/prevLink}}
+
+            {{#nextLink}}
+            <a href="{{nextLink}}">Next</a>
+            {{/nextLink}}
+        </nav>
+    </section>
+</script>
+
+<script id="template-articles-error" type="text/template">
+    <section class="error">
+        <h2>Chyba pri načítaní článkov</h2>
+        <p>{{status}} {{statusText}}</p>
+    </section>
+</script>
+
+
+<!--include mustache javascript-->
+<script  src="js/mustache.min.js"></script>
+
+<!--include javascript for this page-->
+<script  type="module" src="js/index.js"></script>
+
+
+<script id="template-opinions" type="text/template">
+    <section class="opinion">
+        <header class="opinion__head">
+            {{#avatar}}
+            <img src="{{avatar}}" alt="Avatar" class="opinion__avatar" width="48" height="48">
+            {{/avatar}}
+
+            <div>
+                <h3 class="opinion__author">{{name}}</h3>
+                <p class="opinion__meta">
+                    <time datetime="{{created}}">{{createdDate}}</time> • {{ratingLabel}}
+                </p>
+            </div>
+        </header>
+
+        {{#keyword}}
+        <p><strong>Kľúčové slovo:</strong> {{keyword}}</p>
+        {{/keyword}}
+
+        <p>{{comment}}</p>
+
+        {{#newsletter}}
+        <p>Chce odoberať novinky.</p>
+        {{/newsletter}}
+    </section>
+</script>
+
+
+<script id="template-add-opinion" type="text/template">
+    <section class="feedback">
+        <h2>Váš názor na stránku</h2>
+
+        <form id="opnFrm">
+            <fieldset>
+                <legend>O návštevníkovi</legend>
+
+                <div class="field">
+                    <label for="visitorName">Meno návštevníka <span aria-hidden="true">*</span></label>
+                    <input id="visitorName" name="visitorName" type="text" required autocomplete="name">
+                </div>
+
+                <div class="field">
+                    <label for="visitorEmail">E-mail <span aria-hidden="true">*</span></label>
+                    <input id="visitorEmail" name="visitorEmail" type="email" required autocomplete="email">
+                </div>
+
+                <div class="field">
+                    <label for="imageUrl">URL obrázka (nepovinné)</label>
+                    <input id="imageUrl" name="imageUrl" type="url" placeholder="https://…">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Hodnotenie a preferencie</legend>
+
+                <div class="field">
+                    <span class="label">Hodnotenie stránky</span>
+                    <label>
+                        <input type="radio" name="rating" value="like" required>
+                        Páči sa mi
+                    </label>
+                    <label>
+                        <input type="radio" name="rating" value="dislike">
+                        Nepáči sa mi
+                    </label>
+                </div>
+
+                <div class="field">
+                    <span class="label">Možnosti</span>
+                    <label>
+                        <input type="checkbox" name="preferences" value="newsletter">
+                        Chcem novinky e-mailom
+                    </label>
+                    <label>
+                        <input type="checkbox" name="preferences" value="showAvatar">
+                        Zobraziť môj avatar
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Text názoru</legend>
+                <div class="field">
+                    <label for="keyword">Kľúčové slovo</label>
+                    <input id="keyword" name="keyword" list="keywords">
+                    <datalist id="keywords">
+                        <option value="hrudník">
+                        <option value="biceps">
+                        <option value="chrbát">
+                        <option value="triceps">
+                        <option value="nohy">
+                        <option value="ramená">
+                        <option value="objem">
+                        <option value="sila">
+                    </datalist>
+                </div>
+
+                <div class="field">
+                    <label for="comment">Váš názor <span aria-hidden="true">*</span></label>
+                    <textarea id="comment" name="comment" required minlength="10" rows="5"
+                              placeholder="Napíšte stručne, čo by ste zlepšili…"></textarea>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <button type="submit">Odoslať</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+
+    </section>
+</script>
+
+
+
+</body>
+</html>
